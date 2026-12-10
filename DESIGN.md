@@ -42,6 +42,14 @@ Nenhum token novo foi necessário para esta fatia; os existentes em `src/app/tok
 - Estados: formulário pronto; enviando; sucesso (alerta `--color-success` "Reserva confirmada" com o intervalo); conflito (alerta `--color-danger` "Esse horário já está reservado nesta sala. Escolha outro intervalo."); validação local de `fim > início` antes de enviar, com a mesma mensagem reaproveitada do domínio quando o servidor rejeitar.
 - Sem estado vazio/skeleton nesta fatia: há sempre exatamente uma sala de seed; listagem e carregamento assíncrono de salas entram na fatia 02/03.
 
+### Cadastro de salas (`/admin/salas`, admin)
+
+- Formulário de cadastro (nome, capacidade) seguido da lista de salas já cadastradas, ambos dentro do mesmo `<main>`; reaproveita o cartão de sala da tela Reservar para cada item da lista.
+- Ação primária "Cadastrar sala".
+- Estados: formulário pronto; enviando ("Cadastrando..."); sucesso (alerta `--color-success` "Sala cadastrada", formulário limpo, lista atualizada); erro de validação (alerta `--color-danger` com a mensagem do domínio: nome vazio ou capacidade inválida); lista vazia mostra "Nenhuma sala cadastrada ainda." (mesma microcopy da tela Reservar sem sala).
+- Acesso: sem sessão redireciona para `/login`; sessão com papel `usuario` redireciona para `/reservar` sem expor o formulário (bloqueio por papel, ADR 0003).
+- Capacidade usa `type="number" min="1" step="1"`, validação de domínio é a fonte da verdade (o atributo HTML é só um atalho de teclado/scroll, não substitui a mensagem de erro do servidor).
+
 ## Acessibilidade
 
 - Todo input tem `<label htmlFor>` associado; nenhum placeholder substitui label.
@@ -51,7 +59,7 @@ Nenhum token novo foi necessário para esta fatia; os existentes em `src/app/tok
 
 ## Fora do escopo desta fatia
 
-Cadastro de sala, listagem de múltiplas salas, agenda em grade (dia/semana) e cancelamento são DESIGN de fatias 02-04; herdam este mesmo mundo visual sem reabrir a escolha de paleta ou tipografia.
+Listagem de múltiplas salas na tela de reserva (seleção de sala), agenda em grade (dia/semana) e cancelamento são DESIGN de fatias 03-04; herdam este mesmo mundo visual sem reabrir a escolha de paleta ou tipografia.
 
 ## Proveniência
 

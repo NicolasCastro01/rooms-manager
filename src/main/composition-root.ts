@@ -1,8 +1,11 @@
 import { CheckHealth } from '@/application/check-health';
 import { CriarReserva } from '@/application/reserva/criar-reserva';
+import { CadastrarSala } from '@/application/sala/cadastrar-sala';
+import { ListarSalas } from '@/application/sala/listar-salas';
 import { AutenticarUsuario } from '@/application/usuario/autenticar-usuario';
 import type { Reserva } from '@/domain/reserva/reserva';
 import type { Sala } from '@/domain/sala/sala';
+import type { Papel } from '@/domain/usuario/papel';
 import type { Sessao } from '@/domain/usuario/sessao';
 import { prisma } from '@/infrastructure/prisma/cliente-prisma';
 import { RepositorioDeReservasPrisma } from '@/infrastructure/reserva/repositorio-de-reservas-prisma';
@@ -37,7 +40,17 @@ export const autenticarUsuario = (email: string, senha: string): Promise<Sessao>
 export const criarReserva = (entrada: EntradaCriarReservaApp): Promise<Reserva> =>
   new CriarReserva(new RepositorioDeReservasPrisma(prisma)).execute(entrada);
 
-export const listarSalas = (): Promise<Sala[]> => new RepositorioDeSalasPrisma(prisma).listarTodas();
+export const listarSalas = (): Promise<Sala[]> =>
+  new ListarSalas(new RepositorioDeSalasPrisma(prisma)).execute();
+
+export type EntradaCadastrarSalaApp = Readonly<{
+  papel: Papel;
+  nome: string;
+  capacidade: number;
+}>;
+
+export const cadastrarSala = (entrada: EntradaCadastrarSalaApp): Promise<Sala> =>
+  new CadastrarSala(new RepositorioDeSalasPrisma(prisma)).execute(entrada);
 
 export const codificarSessao = (sessao: Sessao): string => codificadorDeSessao.codificar(sessao);
 

@@ -4,3 +4,10 @@ export class CredenciaisInvalidasError extends Error {
     this.name = 'CredenciaisInvalidasError';
   }
 }
+
+export class PermissaoNegadaError extends Error {
+  constructor() {
+    super('usuario nao tem permissao para esta acao');
+    this.name = 'PermissaoNegadaError';
+  }
+}

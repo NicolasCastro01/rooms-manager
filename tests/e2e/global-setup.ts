@@ -3,6 +3,8 @@ import { HashDeSenhaScrypt } from '../../src/infrastructure/senha/hash-de-senha-
 
 export const EMAIL_USUARIO_E2E = 'usuaria.e2e@reservas.local';
 export const SENHA_USUARIO_E2E = 'senha-e2e-123';
+export const EMAIL_ADMIN_E2E = 'admin.e2e@reservas.local';
+export const SENHA_ADMIN_E2E = 'senha-e2e-123';
 const NOME_SALA_E2E = 'Sala E2E';
 const CAPACIDADE_SALA_E2E = 4;
 
@@ -15,6 +17,15 @@ async function semearUsuario(prisma: PrismaClient): Promise<void> {
       email: EMAIL_USUARIO_E2E,
       passwordHash: await hashDeSenha.gerar(SENHA_USUARIO_E2E),
       role: 'usuario',
+    },
+  });
+  await prisma.user.upsert({
+    where: { email: EMAIL_ADMIN_E2E },
+    update: {},
+    create: {
+      email: EMAIL_ADMIN_E2E,
+      passwordHash: await hashDeSenha.gerar(SENHA_ADMIN_E2E),
+      role: 'admin',
     },
   });
 }
