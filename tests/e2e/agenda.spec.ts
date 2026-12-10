@@ -1,0 +1,71 @@
+import { expect, test, type Page, type TestInfo } from '@playwright/test';
+import { EMAIL_USUARIO_E2E, SENHA_USUARIO_E2E } from './global-setup';
+
+const HORA_RESERVADA = 9;
+const OFFSET_EM_DIAS_POR_TESTE: Record<string, number> = {
+  'abre a agenda do dia, reserva um horario livre e ele aparece ocupado': 0,
+  'abre a agenda da semana e mostra a reserva no dia certo': 50,
+};
+const OFFSET_EM_DIAS_POR_PROJETO: Record<string, number> = { desktop: 0, mobile: 100 };
+const OFFSET_EM_DIAS_POR_RETRY = 1000;
+
+function diaDeTeste(testInfo: TestInfo): Date {
+  const offsetEmDias =
+    (OFFSET_EM_DIAS_POR_TESTE[testInfo.title] ?? 0) +
+    (OFFSET_EM_DIAS_POR_PROJETO[testInfo.project.name] ?? 0) +
+    testInfo.retry * OFFSET_EM_DIAS_POR_RETRY;
+  const dia = new Date();
+  dia.setUTCFullYear(dia.getUTCFullYear() + 3);
+  dia.setUTCHours(0, 0, 0, 0);
+  dia.setUTCDate(dia.getUTCDate() + offsetEmDias);
+  return dia;
+}
+
+function paraValorDeData(dia: Date): string {
+  return dia.toISOString().slice(0, 10);
+}
+
+function rotuloDeHora(hora: number): string {
+  const inicio = String(hora).padStart(2, '0');
+  const fim = String(hora + 1).padStart(2, '0');
+  return `${inicio}:00 - ${fim}:00`;
+}
+
+async function login(page: Page): Promise<void> {
+  await page.goto('/login');
+  await page.getByLabel('E-mail').fill(EMAIL_USUARIO_E2E);
+  await page.getByLabel('Senha').fill(SENHA_USUARIO_E2E);
+  await page.getByRole('button', { name: 'Entrar' }).click();
+  await expect(page).toHaveURL(/\/reservar$/);
+}
+
+async function abrirAgendaNoDia(page: Page, dia: Date): Promise<void> {
+  await page.goto('/agenda');
+  await page.getByLabel('Data').fill(paraValorDeData(dia));
+}
+
+test('abre a agenda do dia, reserva um horario livre e ele aparece ocupado', async ({ page }, testInfo) => {
+  await login(page);
+  const dia = diaDeTeste(testInfo);
+
+  await abrirAgendaNoDia(page, dia);
+  await page.getByRole('button', { name: `${rotuloDeHora(HORA_RESERVADA)} - Livre` }).click();
+
+  await expect(page.getByRole('status')).toContainText('Reserva confirmada');
+  await expect(page.getByText(`${rotuloDeHora(HORA_RESERVADA)} - Ocupado`)).toBeVisible();
+});
+
+test('abre a agenda da semana e mostra a reserva no dia certo', async ({ page }, testInfo) => {
+  await login(page);
+  const dia = diaDeTeste(testInfo);
+
+  await abrirAgendaNoDia(page, dia);
+  await page.getByRole('button', { name: `${rotuloDeHora(HORA_RESERVADA)} - Livre` }).click();
+  await expect(page.getByRole('status')).toContainText('Reserva confirmada');
+
+  await page.getByRole('button', { name: 'Semana' }).click();
+
+  await expect(
+    page.locator('li.bg-surface-muted').filter({ hasText: rotuloDeHora(HORA_RESERVADA) }),
+  ).toBeVisible();
+});

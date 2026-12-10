@@ -1,8 +1,8 @@
 ---
 id: "03"
 slug: agenda-dia-semana
-status: todo
-branch: ""
+status: done
+branch: "task/03-agenda-dia-semana"
 pr: ""
 ---
 

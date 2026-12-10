@@ -1,12 +1,15 @@
 import { CheckHealth } from '@/application/check-health';
+import { ListarReservasDaSala } from '@/application/agenda/listar-reservas-da-sala';
 import { CriarReserva } from '@/application/reserva/criar-reserva';
 import { CadastrarSala } from '@/application/sala/cadastrar-sala';
 import { ListarSalas } from '@/application/sala/listar-salas';
 import { AutenticarUsuario } from '@/application/usuario/autenticar-usuario';
+import type { JanelaAgenda } from '@/domain/agenda/janela-agenda';
 import type { Reserva } from '@/domain/reserva/reserva';
 import type { Sala } from '@/domain/sala/sala';
 import type { Papel } from '@/domain/usuario/papel';
 import type { Sessao } from '@/domain/usuario/sessao';
+import { RepositorioDeAgendaPrisma } from '@/infrastructure/agenda/repositorio-de-agenda-prisma';
 import { prisma } from '@/infrastructure/prisma/cliente-prisma';
 import { RepositorioDeReservasPrisma } from '@/infrastructure/reserva/repositorio-de-reservas-prisma';
 import { RepositorioDeSalasPrisma } from '@/infrastructure/sala/repositorio-de-salas-prisma';
@@ -42,6 +45,9 @@ export const criarReserva = (entrada: EntradaCriarReservaApp): Promise<Reserva> 
 
 export const listarSalas = (): Promise<Sala[]> =>
   new ListarSalas(new RepositorioDeSalasPrisma(prisma)).execute();
+
+export const listarReservasDaSala = (salaId: string, janela: JanelaAgenda): Promise<Reserva[]> =>
+  new ListarReservasDaSala(new RepositorioDeAgendaPrisma(prisma)).execute({ salaId, janela });
 
 export type EntradaCadastrarSalaApp = Readonly<{
   papel: Papel;
