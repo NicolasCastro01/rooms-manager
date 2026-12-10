@@ -26,7 +26,7 @@ export default function LoginPage() {
       setErro(corpo.error ?? 'Nao foi possivel entrar.');
       return;
     }
-    router.push('/reservar');
+    router.push('/agenda');
   }
 
   return (

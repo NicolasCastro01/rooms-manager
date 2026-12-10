@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 
-test('home renders the main heading', async ({ page }) => {
+test('home redirects to login when there is no session', async ({ page }) => {
   await page.goto('/');
 
-  await expect(page.getByRole('heading', { level: 1, name: 'Reservas' })).toBeVisible();
+  await expect(page).toHaveURL(/\/login$/);
+  await expect(page.getByRole('heading', { level: 1, name: 'Entrar' })).toBeVisible();
 });
 
 test('health endpoint answers ok with a UTC timestamp', async ({ request }) => {
