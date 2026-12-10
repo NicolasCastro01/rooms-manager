@@ -15,7 +15,8 @@ Fundação de um sistema web de gerenciamento e reserva de recursos compartilhad
 9. [Kit do agente e ADRs](#kit-do-agente-e-adrs)
 10. [Guia de gravação](#guia-de-gravação)
 11. [Tabela de tokens](#tabela-de-tokens)
-12. [Problemas comuns](#problemas-comuns)
+12. [Usuários de teste](#usuários-de-teste)
+13. [Problemas comuns](#problemas-comuns)
 
 ## Pré-requisitos
 
@@ -141,6 +142,12 @@ Total da sessão via `npx ccusage session`; split por etapa estimado pela duraç
 | UX-QA | 263 | 75.300 | 3,44 | 23 min |
 | Refinamentos | 614 | 176.300 | 8,06 | 54 min |
 | **Total** | **2.105** | **604.000** | **27,61** | **185 min** |
+
+## Usuários de teste
+
+- Seed manual (`make db-seed`, usa `prisma/seed.ts`): `admin@reservas.local` / `admin123` (papel admin) e `usuaria@reservas.local` / `usuaria123` (papel usuario), mais a sala "Sala de Reuniao 1".
+- Suíte e2e (`make e2e` ou `verify-full`, usa `tests/e2e/global-setup.ts`): **apaga** `bookings`, `rooms` e `users` e recria `usuaria.e2e@reservas.local` e `admin.e2e@reservas.local`, ambos com a senha `senha-e2e-123`, mais a "Sala E2E". Rodar a suíte por último sobrescreve o seed manual; rode `make db-seed` de novo para voltar aos usuários padrão.
+- Credenciais só para ambiente local (`localhost`); nunca reaproveite essas senhas fora de desenvolvimento.
 
 ## Problemas comuns
 
