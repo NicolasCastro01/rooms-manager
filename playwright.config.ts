@@ -9,11 +9,12 @@ const serverCommand = process.env.CI ? 'npm run build && npm run start' : 'npm r
 export default defineConfig({
   testDir: './tests/e2e',
   outputDir: './artifacts/test-results',
+  globalSetup: './tests/e2e/global-setup.ts',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   retries: process.env.CI ? 1 : 0,
   reporter: [['list']],
-  use: { baseURL, trace: 'retain-on-failure' },
+  use: { baseURL, trace: 'retain-on-failure', timezoneId: 'UTC' },
   projects: [
     {
       name: 'desktop',

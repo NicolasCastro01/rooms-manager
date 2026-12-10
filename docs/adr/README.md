@@ -8,3 +8,4 @@ Gerados na entrevista. Modelo em `.claude/skills/adr/SKILL.md`; exemplos em `doc
 | 0002 | confirmação automática da reserva | aceita |
 | 0003 | autenticação por e-mail/senha com papéis | aceita |
 | 0004 | decisões padrão | aceita |
+| 0005 | hash de senha e sessão por cookie assinado | aceita |
