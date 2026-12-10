@@ -1,6 +1,8 @@
 import { CheckHealth } from '@/application/check-health';
 import { ListarReservasDaSala } from '@/application/agenda/listar-reservas-da-sala';
+import { CancelarReserva } from '@/application/reserva/cancelar-reserva';
 import { CriarReserva } from '@/application/reserva/criar-reserva';
+import { ListarMinhasReservas } from '@/application/reserva/listar-minhas-reservas';
 import { CadastrarSala } from '@/application/sala/cadastrar-sala';
 import { ListarSalas } from '@/application/sala/listar-salas';
 import { AutenticarUsuario } from '@/application/usuario/autenticar-usuario';
@@ -42,6 +44,14 @@ export const autenticarUsuario = (email: string, senha: string): Promise<Sessao>
 
 export const criarReserva = (entrada: EntradaCriarReservaApp): Promise<Reserva> =>
   new CriarReserva(new RepositorioDeReservasPrisma(prisma)).execute(entrada);
+
+export const listarMinhasReservas = (usuarioId: string): Promise<Reserva[]> =>
+  new ListarMinhasReservas(new RepositorioDeReservasPrisma(prisma)).execute(usuarioId);
+
+export type EntradaCancelarReservaApp = Readonly<{ reservaId: string; usuarioId: string }>;
+
+export const cancelarReserva = (entrada: EntradaCancelarReservaApp): Promise<Reserva> =>
+  new CancelarReserva(new RepositorioDeReservasPrisma(prisma)).execute(entrada);
 
 export const listarSalas = (): Promise<Sala[]> =>
   new ListarSalas(new RepositorioDeSalasPrisma(prisma)).execute();
