@@ -75,7 +75,7 @@ export function FormularioReserva({ salaId, nome, capacidade }: FormularioReserv
           required
           value={inicio}
           onChange={(evento) => setInicio(evento.target.value)}
-          className="min-h-touch rounded-md border border-border bg-surface px-3"
+          className="min-h-touch rounded-md border border-border bg-surface px-3 py-2"
         />
       </div>
       <div className="flex flex-col gap-1">
@@ -89,7 +89,7 @@ export function FormularioReserva({ salaId, nome, capacidade }: FormularioReserv
           required
           value={fim}
           onChange={(evento) => setFim(evento.target.value)}
-          className="min-h-touch rounded-md border border-border bg-surface px-3"
+          className="min-h-touch rounded-md border border-border bg-surface px-3 py-2"
         />
       </div>
       {mensagem ? (

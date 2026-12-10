@@ -12,7 +12,11 @@ export function CelulaDeHora({ hora, ocupada, onReservar }: CelulaDeHoraProps) {
   const rotulo = rotuloDaHora(hora);
   if (ocupada) {
     return (
-      <li className="min-h-touch rounded-md border border-border bg-surface-muted px-3 py-2 text-sm text-muted-foreground">
+      <li
+        tabIndex={0}
+        aria-label={`${rotulo}, ocupado`}
+        className="min-h-touch rounded-md border border-border bg-surface-muted px-3 py-2 text-sm text-muted-foreground"
+      >
         {rotulo} - Ocupado
       </li>
     );

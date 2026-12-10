@@ -57,6 +57,40 @@ test('cadastro com dados invalidos mostra erro de validacao e nao cadastra', asy
   await expect(page.getByRole('alert').filter({ hasText: 'vazio' })).toBeVisible();
 });
 
+test('campo capacidade mostra texto de ajuda', async ({ page }) => {
+  await login(page, EMAIL_ADMIN_E2E, SENHA_ADMIN_E2E);
+
+  await page.goto('/admin/salas');
+
+  const capacidade = page.getByLabel('Capacidade');
+  await expect(page.getByText('Numero de pessoas.')).toBeVisible();
+  await expect(capacidade).toHaveAttribute('aria-describedby', /.+/);
+});
+
+test('botao de cadastrar sala mostra indicador de carregamento durante o envio', async ({
+  page,
+}, testInfo) => {
+  await login(page, EMAIL_ADMIN_E2E, SENHA_ADMIN_E2E);
+  const nomeDaSala = nomeDeSalaUnico(testInfo);
+
+  await page.goto('/admin/salas');
+  await page.route('**/api/salas', async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 300));
+    await route.fulfill({
+      status: 201,
+      contentType: 'application/json',
+      body: JSON.stringify({ id: 'sala-mock', nome: nomeDaSala, capacidade: 5 }),
+    });
+  });
+  await page.getByLabel('Nome da sala').fill(nomeDaSala);
+  await page.getByLabel('Capacidade').fill('5');
+  await page.getByRole('button', { name: 'Cadastrar sala' }).click();
+
+  const botao = page.getByRole('button', { name: 'Cadastrando...' });
+  await expect(botao).toBeVisible();
+  await expect(botao.locator('.animate-spin')).toBeVisible();
+});
+
 test('usuario comum nao acessa a tela de cadastro de salas', async ({ page }) => {
   await login(page, EMAIL_USUARIO_E2E, SENHA_USUARIO_E2E);
 

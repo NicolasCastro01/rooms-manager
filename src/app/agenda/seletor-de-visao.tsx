@@ -10,8 +10,8 @@ function BotaoDeVisao({ rotulo, ativo, onClick }: BotaoDeVisaoProps) {
       onClick={onClick}
       className={
         ativo
-          ? 'min-h-touch rounded-md bg-primary px-4 font-medium text-primary-foreground'
-          : 'min-h-touch rounded-md border border-border bg-surface px-4 font-medium'
+          ? 'min-h-touch rounded-sm bg-primary px-4 font-medium text-primary-foreground'
+          : 'min-h-touch rounded-sm px-4 font-medium text-foreground hover:bg-surface'
       }
     >
       {rotulo}
@@ -23,7 +23,11 @@ type SeletorDeVisaoProps = Readonly<{ visao: Visao; onMudar: (visao: Visao) => v
 
 export function SeletorDeVisao({ visao, onMudar }: SeletorDeVisaoProps) {
   return (
-    <div className="flex gap-2" role="group" aria-label="Visao da agenda">
+    <div
+      className="inline-flex gap-1 rounded-md border border-border bg-surface-muted p-1"
+      role="group"
+      aria-label="Visao da agenda"
+    >
       <BotaoDeVisao rotulo="Dia" ativo={visao === 'dia'} onClick={() => onMudar('dia')} />
       <BotaoDeVisao rotulo="Semana" ativo={visao === 'semana'} onClick={() => onMudar('semana')} />
     </div>

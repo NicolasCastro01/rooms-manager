@@ -31,7 +31,7 @@ export function AgendaGrade({ salaId, nome }: AgendaGradeProps) {
           type="date"
           value={paraValorDeDataInput(referencia)}
           onChange={(evento) => setReferencia(deValorDeDataInput(evento.target.value))}
-          className="min-h-touch rounded-md border border-border bg-surface px-3"
+          className="min-h-touch rounded-md border border-border bg-surface px-3 py-2"
         />
         <SeletorDeVisao visao={visao} onMudar={setVisao} />
       </div>
