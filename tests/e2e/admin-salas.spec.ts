@@ -41,7 +41,7 @@ test('cadastro com dados invalidos mostra erro de validacao e nao cadastra', asy
   await page.getByLabel('Capacidade').fill('0');
   await page.getByRole('button', { name: 'Cadastrar sala' }).click();
 
-  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.getByRole('alert').filter({ hasText: 'vazio' })).toBeVisible();
 });
 
 test('usuario comum nao acessa a tela de cadastro de salas', async ({ page }) => {

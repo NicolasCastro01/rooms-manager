@@ -57,9 +57,18 @@ Nenhum token novo foi necessário para esta fatia; os existentes em `src/app/tok
 - Mensagens de erro são texto lido por leitor de tela (não só borda vermelha), associadas ao campo quando a validação é local.
 - Alvo de toque mínimo de 44px em botões e inputs, verificado em 390px.
 
+### Agenda (`/agenda`, autenticado)
+
+- Mostra a sala de seed com um campo de data e um seletor Dia/Semana; a janela do dia ou da semana é calculada em UTC a partir da meia-noite local do dia escolhido, convertida só na UI (ADR 0004).
+- Visão Dia: lista de 24 células de hora (`HH:00 - HH:00`); célula livre é um botão "Reservar", célula ocupada é texto estático (`--color-surface-muted`); reservar usa o mesmo caso de uso `CriarReserva` da tela Reservar, via `/api/reservas`.
+- Visão Semana: sete colunas (uma por dia, segunda a domingo), cada uma com a data e a lista de reservas ativas daquele dia (`HH:MM - HH:MM`) ou "Sem reservas"; o cabeçalho da coluna é um botão "ver esse dia" que troca para a visão Dia nessa data (ação da coluna vazia, não só texto).
+- Estados: carregando ("Carregando agenda..."); erro ao buscar a agenda (alerta `--color-danger` com botão "Tentar de novo", refaz a busca); dados (grade de hora ou de semana); sucesso ao reservar reaproveita o alerta `--color-success` "Reserva confirmada" da tela Reservar; sem sala cadastrada reaproveita a mesma microcopy "Nenhuma sala cadastrada ainda.".
+- Acesso: qualquer sessão autenticada (mesmo nível da tela Reservar); sem sessão redireciona para `/login`.
+- Teclado/toque: campo de data e botões Dia/Semana com `aria-pressed`; cada célula de hora livre é um `<button>` de 44px; coluna de dia vazia tem uma ação (ver o dia), não só um rótulo.
+
 ## Fora do escopo desta fatia
 
-Listagem de múltiplas salas na tela de reserva (seleção de sala), agenda em grade (dia/semana) e cancelamento são DESIGN de fatias 03-04; herdam este mesmo mundo visual sem reabrir a escolha de paleta ou tipografia.
+Cancelamento de reserva é DESIGN da fatia 04; herda este mesmo mundo visual sem reabrir a escolha de paleta ou tipografia.
 
 ## Proveniência
 
