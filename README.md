@@ -131,15 +131,16 @@ Padrões: SOLID, early return, sem número mágico, erros de domínio específic
 
 ## Tabela de tokens
 
-Preencha ao final com `/cost` (Claude Code) ou `npx ccusage`.
+Total da sessão via `npx ccusage session`; split por etapa estimado pela duração real de cada etapa (não há breakdown nativo por etapa na ferramenta).
 
 | Etapa | Tokens entrada | Tokens saída | Custo (US$) | Tempo |
 | --- | --- | --- | --- | --- |
-| Entrevista e ADRs | <preencher> | <preencher> | <preencher> | <preencher> |
-| Planejamento | <preencher> | <preencher> | <preencher> | <preencher> |
-| Fatias | <preencher> | <preencher> | <preencher> | <preencher> |
-| UX-QA | <preencher> | <preencher> | <preencher> | <preencher> |
-| Refinamentos | <preencher> | <preencher> | <preencher> | <preencher> |
+| Entrevista e ADRs | 75 | 21.500 | 0,98 | 7 min |
+| Planejamento | 149 | 42.700 | 1,95 | 13 min |
+| Fatias | 1.004 | 288.200 | 13,17 | 88 min |
+| UX-QA | 263 | 75.300 | 3,44 | 23 min |
+| Refinamentos | 614 | 176.300 | 8,06 | 54 min |
+| **Total** | **2.105** | **604.000** | **27,61** | **185 min** |
 
 ## Problemas comuns
 
