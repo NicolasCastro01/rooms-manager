@@ -2,7 +2,10 @@
 
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
+import { IndicadorDeCarregamento } from '@/app/indicador-de-carregamento';
 import { usarMensagemTemporizada } from '@/app/usar-mensagem-temporizada';
+
+const ID_AJUDA_DE_CAPACIDADE = 'capacidade-ajuda';
 
 type Mensagem = Readonly<{ tipo: 'erro' | 'sucesso'; texto: string }>;
 
@@ -57,7 +60,7 @@ export function FormularioCadastroDeSala() {
           required
           value={nome}
           onChange={(evento) => setNome(evento.target.value)}
-          className="min-h-touch rounded-md border border-border bg-surface px-3"
+          className="min-h-touch rounded-md border border-border bg-surface px-3 py-2"
         />
       </div>
       <div className="flex flex-col gap-1">
@@ -71,10 +74,14 @@ export function FormularioCadastroDeSala() {
           min="1"
           step="1"
           required
+          aria-describedby={ID_AJUDA_DE_CAPACIDADE}
           value={capacidade}
           onChange={(evento) => setCapacidade(evento.target.value)}
-          className="min-h-touch rounded-md border border-border bg-surface px-3"
+          className="min-h-touch rounded-md border border-border bg-surface px-3 py-2"
         />
+        <p id={ID_AJUDA_DE_CAPACIDADE} className="text-sm text-muted-foreground">
+          Numero de pessoas.
+        </p>
       </div>
       {mensagem ? (
         <p
@@ -92,8 +99,9 @@ export function FormularioCadastroDeSala() {
       <button
         type="submit"
         disabled={enviando}
-        className="min-h-touch rounded-md bg-primary px-4 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60"
+        className="min-h-touch flex items-center justify-center gap-2 rounded-md bg-primary px-4 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60"
       >
+        {enviando ? <IndicadorDeCarregamento /> : null}
         {enviando ? 'Cadastrando...' : 'Cadastrar sala'}
       </button>
     </form>

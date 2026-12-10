@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
+import { IndicadorDeCarregamento } from '@/app/indicador-de-carregamento';
 
 export default function LoginPage() {
   const router = useRouter();
@@ -44,7 +45,7 @@ export default function LoginPage() {
             autoComplete="email"
             value={email}
             onChange={(evento) => setEmail(evento.target.value)}
-            className="min-h-touch rounded-md border border-border bg-surface px-3"
+            className="min-h-touch rounded-md border border-border bg-surface px-3 py-2"
           />
         </div>
         <div className="flex flex-col gap-1">
@@ -59,7 +60,7 @@ export default function LoginPage() {
             autoComplete="current-password"
             value={senha}
             onChange={(evento) => setSenha(evento.target.value)}
-            className="min-h-touch rounded-md border border-border bg-surface px-3"
+            className="min-h-touch rounded-md border border-border bg-surface px-3 py-2"
           />
         </div>
         {erro ? (
@@ -73,8 +74,9 @@ export default function LoginPage() {
         <button
           type="submit"
           disabled={enviando}
-          className="min-h-touch rounded-md bg-primary px-4 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60"
+          className="min-h-touch flex items-center justify-center gap-2 rounded-md bg-primary px-4 font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-60"
         >
+          {enviando ? <IndicadorDeCarregamento /> : null}
           {enviando ? 'Entrando...' : 'Entrar'}
         </button>
       </form>

@@ -8,6 +8,7 @@ const OFFSET_EM_DIAS_POR_TESTE: Record<string, number> = {
   'reservar um horario ocupado mostra mensagem especifica de conflito': 400,
   'erro de rede ao reservar mostra mensagem diferente da de conflito': 440,
   'mensagem de reserva confirmada desaparece sozinha': 480,
+  'celula ocupada da agenda e focavel por teclado e tem aria-label descritivo': 520,
 };
 const OFFSET_EM_DIAS_POR_PROJETO: Record<string, number> = { desktop: 0, mobile: 100 };
 const OFFSET_EM_DIAS_POR_RETRY = 1000;
@@ -126,4 +127,19 @@ test('mensagem de reserva confirmada desaparece sozinha', async ({ page }, testI
 
   await expect(page.getByRole('status')).toContainText('Reserva confirmada');
   await expect(page.getByRole('status')).toBeHidden({ timeout: 6000 });
+});
+
+test('celula ocupada da agenda e focavel por teclado e tem aria-label descritivo', async ({
+  page,
+}, testInfo) => {
+  await login(page);
+  const dia = diaDeTeste(testInfo);
+  await abrirAgendaNoDia(page, dia);
+
+  await page.getByRole('button', { name: `${rotuloDeHora(HORA_RESERVADA)} - Livre` }).click();
+  await expect(page.getByRole('status')).toContainText('Reserva confirmada');
+
+  const celulaOcupada = page.getByText(`${rotuloDeHora(HORA_RESERVADA)} - Ocupado`);
+  await expect(celulaOcupada).toHaveAttribute('tabindex', '0');
+  await expect(celulaOcupada).toHaveAttribute('aria-label', /ocupad/i);
 });

@@ -22,8 +22,8 @@ Nenhum token novo foi necessário para esta fatia; os existentes em `src/app/tok
 
 ## Componentes
 
-- **Campo de formulário**: label visível acima do input, input com borda `--color-border`, foco com anel `--color-ring`, mensagem de erro abaixo em `--color-danger` com texto (não só cor).
-- **Botão primário**: fundo `--color-primary`, texto `--color-primary-foreground`, altura mínima `--touch-target`, estado `disabled` com opacidade reduzida e `cursor-not-allowed`, estado de carregamento troca o rótulo por "Entrando..." / "Reservando...".
+- **Campo de formulário**: label visível acima do input, input com borda `--color-border` e padding `px-3 py-2`, foco com anel `--color-ring`, mensagem de erro abaixo em `--color-danger` com texto (não só cor), texto de ajuda opcional abaixo do input em `--color-muted-foreground` associado via `aria-describedby` (usado na capacidade da sala).
+- **Botão primário**: fundo `--color-primary`, texto `--color-primary-foreground`, altura mínima `--touch-target`, estado `disabled` com opacidade reduzida e `cursor-not-allowed`, estado de carregamento troca o rótulo por "Entrando..." / "Reservando..." / "Cadastrando..." e soma um indicador giratório (`aria-hidden`, o rótulo já comunica o estado a leitor de tela) ao lado do texto, para ficar visível também em rede lenta.
 - **Alerta inline**: cartão com borda e fundo tingidos pela cor de estado (`--color-danger`/`--color-success`), ícone de texto (`Erro:`/`Sucesso:`) mais mensagem; usado para conflito de horário e confirmação de reserva.
 - **Cartão de sala**: nome da sala, capacidade (informativa) e o formulário de horário dentro do mesmo cartão `--color-surface`.
 - **Botão destrutivo**: borda e texto `--color-danger`, fundo `--color-surface` (sem preenchimento sólido, para não competir com o botão primário), altura mínima `--touch-target`, estado `disabled` com opacidade reduzida e rótulo "Cancelando...". Usado para a ação de cancelar reserva.
@@ -49,7 +49,7 @@ Nenhum token novo foi necessário para esta fatia; os existentes em `src/app/tok
 - Ação primária "Cadastrar sala".
 - Estados: formulário pronto; enviando ("Cadastrando..."); sucesso (alerta `--color-success` "Sala cadastrada", formulário limpo, lista atualizada); erro de validação (alerta `--color-danger` com a mensagem do domínio: nome vazio ou capacidade inválida); lista vazia mostra "Nenhuma sala cadastrada ainda." (mesma microcopy da tela Reservar sem sala).
 - Acesso: sem sessão redireciona para `/login`; sessão com papel `usuario` redireciona para `/reservar` sem expor o formulário (bloqueio por papel, ADR 0003).
-- Capacidade usa `type="number" min="1" step="1"`, validação de domínio é a fonte da verdade (o atributo HTML é só um atalho de teclado/scroll, não substitui a mensagem de erro do servidor).
+- Capacidade usa `type="number" min="1" step="1"`, validação de domínio é a fonte da verdade (o atributo HTML é só um atalho de teclado/scroll, não substitui a mensagem de erro do servidor); texto de ajuda "Numero de pessoas." abaixo do campo.
 
 ## Acessibilidade
 
@@ -61,11 +61,11 @@ Nenhum token novo foi necessário para esta fatia; os existentes em `src/app/tok
 ### Agenda (`/agenda`, autenticado)
 
 - Mostra a sala de seed com um campo de data e um seletor Dia/Semana; a janela do dia ou da semana é calculada em UTC a partir da meia-noite local do dia escolhido, convertida só na UI (ADR 0004).
-- Visão Dia: lista de 24 células de hora (`HH:00 - HH:00`); célula livre é um botão "Reservar", célula ocupada é texto estático (`--color-surface-muted`); reservar usa o mesmo caso de uso `CriarReserva` da tela Reservar, via `/api/reservas`.
+- Visão Dia: lista de 24 células de hora (`HH:00 - HH:00`); célula livre é um botão "Reservar", célula ocupada é texto estático (`--color-surface-muted`), focável via teclado (`tabIndex`) e com `aria-label` descrevendo o horário ocupado, sem virar ação clicável; reservar usa o mesmo caso de uso `CriarReserva` da tela Reservar, via `/api/reservas`.
 - Visão Semana: sete colunas (uma por dia, segunda a domingo), cada uma com a data e a lista de reservas ativas daquele dia (`HH:MM - HH:MM`) ou "Sem reservas"; o cabeçalho da coluna é um botão "ver esse dia" que troca para a visão Dia nessa data (ação da coluna vazia, não só texto).
 - Estados: carregando ("Carregando agenda..."); erro ao buscar a agenda (alerta `--color-danger` com botão "Tentar de novo", refaz a busca); dados (grade de hora ou de semana); sucesso ao reservar reaproveita o alerta `--color-success` "Reserva confirmada" da tela Reservar; sem sala cadastrada reaproveita a mesma microcopy "Nenhuma sala cadastrada ainda.".
 - Acesso: qualquer sessão autenticada (mesmo nível da tela Reservar); sem sessão redireciona para `/login`.
-- Teclado/toque: campo de data e botões Dia/Semana com `aria-pressed`; cada célula de hora livre é um `<button>` de 44px; coluna de dia vazia tem uma ação (ver o dia), não só um rótulo.
+- Teclado/toque: campo de data e botões Dia/Semana com `aria-pressed`, agrupados visualmente num `role="group"` com borda e fundo `--color-surface-muted` compartilhados (estilo de controle segmentado); cada célula de hora livre é um `<button>` de 44px; coluna de dia vazia tem uma ação (ver o dia), não só um rótulo.
 
 ### Minhas reservas (`/minhas-reservas`, autenticado)
 
