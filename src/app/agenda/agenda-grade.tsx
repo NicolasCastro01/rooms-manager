@@ -22,7 +22,7 @@ export function AgendaGrade({ salaId, nome }: AgendaGradeProps) {
       <div className="rounded-md border border-border bg-surface p-4">
         <p className="font-medium">{nome}</p>
       </div>
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-col items-stretch gap-3 sm:flex-row sm:items-center">
         <label htmlFor="agenda-data" className="text-sm font-medium">
           Data
         </label>

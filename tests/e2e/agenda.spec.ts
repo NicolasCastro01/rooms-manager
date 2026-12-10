@@ -5,6 +5,9 @@ const HORA_RESERVADA = 9;
 const OFFSET_EM_DIAS_POR_TESTE: Record<string, number> = {
   'abre a agenda do dia, reserva um horario livre e ele aparece ocupado': 0,
   'abre a agenda da semana e mostra a reserva no dia certo': 50,
+  'reservar um horario ocupado mostra mensagem especifica de conflito': 400,
+  'erro de rede ao reservar mostra mensagem diferente da de conflito': 440,
+  'mensagem de reserva confirmada desaparece sozinha': 480,
 };
 const OFFSET_EM_DIAS_POR_PROJETO: Record<string, number> = { desktop: 0, mobile: 100 };
 const OFFSET_EM_DIAS_POR_RETRY = 1000;
@@ -68,4 +71,59 @@ test('abre a agenda da semana e mostra a reserva no dia certo', async ({ page },
   await expect(
     page.locator('li.bg-surface-muted').filter({ hasText: rotuloDeHora(HORA_RESERVADA) }),
   ).toBeVisible();
+});
+
+test('cabecalho da agenda empilha os controles em telas pequenas', async ({ page }, testInfo) => {
+  await login(page);
+  await page.goto('/agenda');
+
+  const cabecalho = page.getByLabel('Data').locator('..');
+  const direcaoEsperada = testInfo.project.name === 'mobile' ? 'column' : 'row';
+
+  await expect(cabecalho).toHaveCSS('flex-direction', direcaoEsperada);
+});
+
+test('reservar um horario ocupado mostra mensagem especifica de conflito', async ({ page }, testInfo) => {
+  await login(page);
+  const dia = diaDeTeste(testInfo);
+  await abrirAgendaNoDia(page, dia);
+
+  await page.route('**/api/reservas', (route) =>
+    route.fulfill({
+      status: 409,
+      contentType: 'application/json',
+      body: JSON.stringify({
+        error: 'Esse horario ja esta reservado nesta sala. Escolha outro intervalo.',
+      }),
+    }),
+  );
+  await page.getByRole('button', { name: `${rotuloDeHora(HORA_RESERVADA)} - Livre` }).click();
+
+  await expect(page.getByRole('alert').filter({ hasText: 'Erro' })).toContainText(
+    'ja esta reservado nesta sala',
+  );
+});
+
+test('erro de rede ao reservar mostra mensagem diferente da de conflito', async ({ page }, testInfo) => {
+  await login(page);
+  const dia = diaDeTeste(testInfo);
+  await abrirAgendaNoDia(page, dia);
+
+  await page.route('**/api/reservas', (route) => route.abort('failed'));
+  await page.getByRole('button', { name: `${rotuloDeHora(HORA_RESERVADA)} - Livre` }).click();
+
+  const alerta = page.getByRole('alert').filter({ hasText: 'Erro' });
+  await expect(alerta).toBeVisible();
+  await expect(alerta).not.toContainText('ja esta reservado');
+});
+
+test('mensagem de reserva confirmada desaparece sozinha', async ({ page }, testInfo) => {
+  await login(page);
+  const dia = diaDeTeste(testInfo);
+  await abrirAgendaNoDia(page, dia);
+
+  await page.getByRole('button', { name: `${rotuloDeHora(HORA_RESERVADA)} - Livre` }).click();
+
+  await expect(page.getByRole('status')).toContainText('Reserva confirmada');
+  await expect(page.getByRole('status')).toBeHidden({ timeout: 6000 });
 });
