@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import { Navegacao } from '@/app/navegacao';
 import { lerSessaoAtual } from '@/app/sessao';
 import { listarMinhasReservas, listarSalas } from '@/main/composition-root';
 import { ListaDeMinhasReservas, type ResumoDeMinhaReserva } from './lista-de-minhas-reservas';
@@ -26,9 +27,12 @@ export default async function MinhasReservasPage() {
   }));
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-6 py-10">
-      <h1 className="text-2xl font-semibold">Minhas reservas</h1>
-      <ListaDeMinhasReservas reservas={resumos} />
-    </main>
+    <>
+      <Navegacao papel={sessao.papel} />
+      <main className="mx-auto flex min-h-screen max-w-2xl flex-col gap-6 px-6 py-10">
+        <h1 className="text-2xl font-semibold">Minhas reservas</h1>
+        <ListaDeMinhasReservas reservas={resumos} />
+      </main>
+    </>
   );
 }

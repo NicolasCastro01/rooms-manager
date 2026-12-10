@@ -15,5 +15,5 @@ test('botao de entrar mostra indicador de carregamento durante o envio', async (
   const botao = page.getByRole('button', { name: 'Entrando...' });
   await expect(botao).toBeVisible();
   await expect(botao.locator('.animate-spin')).toBeVisible();
-  await expect(page).toHaveURL(/\/reservar$/);
+  await expect(page).toHaveURL(/\/agenda$/);
 });

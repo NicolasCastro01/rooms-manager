@@ -30,7 +30,8 @@ async function login(page: Page): Promise<void> {
   await page.getByLabel('E-mail').fill(EMAIL_USUARIO_E2E);
   await page.getByLabel('Senha').fill(SENHA_USUARIO_E2E);
   await page.getByRole('button', { name: 'Entrar' }).click();
-  await expect(page).toHaveURL(/\/reservar$/);
+  await expect(page).toHaveURL(/\/agenda$/);
+  await page.goto('/reservar');
 }
 
 async function preencherHorario(page: Page, horario: { inicio: string; fim: string }): Promise<void> {
