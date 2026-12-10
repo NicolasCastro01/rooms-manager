@@ -16,7 +16,15 @@ const OUTER_LAYERS = ['**/infrastructure/**', '**/app/**', '**/main/**'];
 
 export default tseslint.config(
   {
-    ignores: ['.next/**', 'node_modules/**', 'artifacts/**', 'coverage/**', 'next-env.d.ts'],
+    ignores: [
+      '.next/**',
+      'node_modules/**',
+      'artifacts/**',
+      'coverage/**',
+      'next-env.d.ts',
+      '.claude/**',
+      '.github/**',
+    ],
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
