@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.github
+.claude
+.env
+.env.local
+artifacts
+coverage
+docs
+tests
+.bootstrap-done
+.bootstrap-lock
+.github-setup-done

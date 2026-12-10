@@ -1,0 +1,13 @@
+node_modules
+.next
+.env
+.env.local
+artifacts
+coverage
+next-env.d.ts
+*.tsbuildinfo
+.bootstrap-done
+.bootstrap-lock
+.github-setup-done
+.claude/settings.local.json
+.DS_Store
