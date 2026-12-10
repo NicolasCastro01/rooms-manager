@@ -1,8 +1,8 @@
 ---
 id: "02"
 slug: admin-cadastra-salas
-status: todo
-branch: ""
+status: done
+branch: "task/02-admin-cadastra-salas"
 pr: ""
 ---
 
