@@ -26,6 +26,7 @@ Nenhum token novo foi necessário para esta fatia; os existentes em `src/app/tok
 - **Botão primário**: fundo `--color-primary`, texto `--color-primary-foreground`, altura mínima `--touch-target`, estado `disabled` com opacidade reduzida e `cursor-not-allowed`, estado de carregamento troca o rótulo por "Entrando..." / "Reservando...".
 - **Alerta inline**: cartão com borda e fundo tingidos pela cor de estado (`--color-danger`/`--color-success`), ícone de texto (`Erro:`/`Sucesso:`) mais mensagem; usado para conflito de horário e confirmação de reserva.
 - **Cartão de sala**: nome da sala, capacidade (informativa) e o formulário de horário dentro do mesmo cartão `--color-surface`.
+- **Botão destrutivo**: borda e texto `--color-danger`, fundo `--color-surface` (sem preenchimento sólido, para não competir com o botão primário), altura mínima `--touch-target`, estado `disabled` com opacidade reduzida e rótulo "Cancelando...". Usado para a ação de cancelar reserva.
 
 ## Telas desta fatia
 
@@ -66,9 +67,17 @@ Nenhum token novo foi necessário para esta fatia; os existentes em `src/app/tok
 - Acesso: qualquer sessão autenticada (mesmo nível da tela Reservar); sem sessão redireciona para `/login`.
 - Teclado/toque: campo de data e botões Dia/Semana com `aria-pressed`; cada célula de hora livre é um `<button>` de 44px; coluna de dia vazia tem uma ação (ver o dia), não só um rótulo.
 
+### Minhas reservas (`/minhas-reservas`, autenticado)
+
+- Lista as próprias reservas ativas (não canceladas) do usuário, cada item num cartão `--color-surface` com nome da sala, data e intervalo de horário (convertidos de UTC para o fuso do navegador só na exibição) e o botão destrutivo "Cancelar".
+- Estados: lista vazia mostra "Você ainda não tem reservas." (mesmo padrão de microcopy das demais listas vazias); item em cancelamento desabilita o próprio botão ("Cancelando...") sem bloquear os demais itens; sucesso reaproveita o alerta `--color-success` ("Reserva cancelada.") e a lista é atualizada a partir do servidor; erro ao cancelar reserva de outro usuário ou falha de rede reaproveita o alerta `--color-danger`, com a mesma distinção de mensagem de conflito/rede usada em Reservar e Agenda.
+- Sem confirmação extra antes de cancelar: ADR 0004 já define cancelamento livre, sem antecedência mínima nem etapa adicional, coerente com o modo Operate (tarefa curta, sem fricção).
+- Acesso: sem sessão redireciona para `/login`; qualquer papel autenticado vê apenas as próprias reservas, nunca as de outro usuário (ADR 0003).
+- Teclado/toque: cada botão "Cancelar" tem 44px de altura mínima; lista em coluna única em 390px, cartão com cabeçalho e botão lado a lado a partir do breakpoint `sm`.
+
 ## Fora do escopo desta fatia
 
-Cancelamento de reserva é DESIGN da fatia 04; herda este mesmo mundo visual sem reabrir a escolha de paleta ou tipografia.
+Nenhum item pendente: as quatro fatias do MVP (núcleo de reserva, salas/agenda, autenticação/UX e cancelamento) estão cobertas por este documento.
 
 ## Proveniência
 

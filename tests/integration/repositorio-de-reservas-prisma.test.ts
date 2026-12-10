@@ -118,6 +118,44 @@ describe('RepositorioDeReservasPrisma', () => {
     expect(novaReserva.canceladaEm).toBeNull();
   });
 
+  it('cancelar preenche canceled_at da reserva', async () => {
+    const reserva = await repositorio.criar({
+      salaId,
+      usuarioId,
+      intervalo: new IntervaloReserva(
+        new Date('2026-01-06T10:00:00.000Z'),
+        new Date('2026-01-06T11:00:00.000Z'),
+      ),
+    });
+
+    const cancelada = await repositorio.cancelar(reserva.id);
+
+    expect(cancelada.canceladaEm).not.toBeNull();
+  });
+
+  it('libera o horario para nova reserva depois de cancelar via repositorio', async () => {
+    const reserva = await repositorio.criar({
+      salaId,
+      usuarioId,
+      intervalo: new IntervaloReserva(
+        new Date('2026-01-06T14:00:00.000Z'),
+        new Date('2026-01-06T15:00:00.000Z'),
+      ),
+    });
+    await repositorio.cancelar(reserva.id);
+
+    const novaReserva = await repositorio.criar({
+      salaId,
+      usuarioId: outroUsuarioId,
+      intervalo: new IntervaloReserva(
+        new Date('2026-01-06T14:00:00.000Z'),
+        new Date('2026-01-06T15:00:00.000Z'),
+      ),
+    });
+
+    expect(novaReserva.canceladaEm).toBeNull();
+  });
+
   it('aceita exatamente uma de duas reservas concorrentes no mesmo intervalo e sala', async () => {
     const outroPrisma = new PrismaClient();
     const outroRepositorio = new RepositorioDeReservasPrisma(outroPrisma);

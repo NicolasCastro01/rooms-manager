@@ -39,6 +39,27 @@ class RepositorioDeReservasFake implements RepositorioDeReservas {
         intervalo.inicio < reserva.intervalo.fim,
     );
   }
+
+  async listarPorUsuario(usuarioId: string): Promise<Reserva[]> {
+    return this.reservas.filter(
+      (reserva) => reserva.usuarioId === usuarioId && reserva.canceladaEm === null,
+    );
+  }
+
+  async buscarPorId(id: string): Promise<Reserva | null> {
+    return this.reservas.find((reserva) => reserva.id === id) ?? null;
+  }
+
+  async cancelar(id: string): Promise<Reserva> {
+    const indice = this.reservas.findIndex((reserva) => reserva.id === id);
+    const reserva = this.reservas[indice];
+    if (indice === -1 || !reserva) {
+      throw new Error('reserva nao encontrada');
+    }
+    const cancelada: Reserva = { ...reserva, canceladaEm: new Date() };
+    this.reservas[indice] = cancelada;
+    return cancelada;
+  }
 }
 
 describe('CriarReserva', () => {

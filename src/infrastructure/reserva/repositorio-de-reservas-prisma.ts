@@ -21,6 +21,38 @@ export class RepositorioDeReservasPrisma implements RepositorioDeReservas {
     return mapearLinhaParaReserva(linha);
   }
 
+  async listarPorUsuario(usuarioId: string): Promise<Reserva[]> {
+    const linhas = await this.prisma.$queryRaw<LinhaReserva[]>`
+      SELECT id, room_id, user_id, lower(during) AS inicio, upper(during) AS fim, canceled_at, created_at
+      FROM bookings
+      WHERE user_id = ${usuarioId} AND canceled_at IS NULL
+      ORDER BY lower(during) ASC
+    `;
+    return linhas.map(mapearLinhaParaReserva);
+  }
+
+  async buscarPorId(id: string): Promise<Reserva | null> {
+    const [linha] = await this.prisma.$queryRaw<LinhaReserva[]>`
+      SELECT id, room_id, user_id, lower(during) AS inicio, upper(during) AS fim, canceled_at, created_at
+      FROM bookings
+      WHERE id = ${id}
+    `;
+    return linha ? mapearLinhaParaReserva(linha) : null;
+  }
+
+  async cancelar(id: string): Promise<Reserva> {
+    const [linha] = await this.prisma.$queryRaw<LinhaReserva[]>`
+      UPDATE bookings
+      SET canceled_at = now()
+      WHERE id = ${id}
+      RETURNING id, room_id, user_id, lower(during) AS inicio, upper(during) AS fim, canceled_at, created_at
+    `;
+    if (!linha) {
+      throw new Error('cancelamento nao retornou linha');
+    }
+    return mapearLinhaParaReserva(linha);
+  }
+
   private async inserir(dados: DadosNovaReserva): Promise<LinhaReserva[]> {
     const id = randomUUID();
     try {

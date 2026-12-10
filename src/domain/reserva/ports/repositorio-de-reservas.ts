@@ -9,4 +9,7 @@ export type DadosNovaReserva = Readonly<{
 
 export interface RepositorioDeReservas {
   criar(dados: DadosNovaReserva): Promise<Reserva>;
+  listarPorUsuario(usuarioId: string): Promise<Reserva[]>;
+  buscarPorId(id: string): Promise<Reserva | null>;
+  cancelar(id: string): Promise<Reserva>;
 }

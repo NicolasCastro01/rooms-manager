@@ -1,8 +1,8 @@
 ---
 id: "04"
 slug: minhas-reservas-cancelamento
-status: todo
-branch: ""
+status: done
+branch: "task/04-minhas-reservas-cancelamento"
 pr: ""
 ---
 
