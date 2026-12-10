@@ -33,6 +33,19 @@ test('admin cadastra sala e a ve na lista', async ({ page }, testInfo) => {
   );
 });
 
+test('mensagem de sala cadastrada desaparece sozinha', async ({ page }, testInfo) => {
+  await login(page, EMAIL_ADMIN_E2E, SENHA_ADMIN_E2E);
+  const nomeDaSala = nomeDeSalaUnico(testInfo);
+
+  await page.goto('/admin/salas');
+  await page.getByLabel('Nome da sala').fill(nomeDaSala);
+  await page.getByLabel('Capacidade').fill('5');
+  await page.getByRole('button', { name: 'Cadastrar sala' }).click();
+
+  await expect(page.getByRole('status')).toContainText('Sala cadastrada');
+  await expect(page.getByRole('status')).toBeHidden({ timeout: 6000 });
+});
+
 test('cadastro com dados invalidos mostra erro de validacao e nao cadastra', async ({ page }) => {
   await login(page, EMAIL_ADMIN_E2E, SENHA_ADMIN_E2E);
 

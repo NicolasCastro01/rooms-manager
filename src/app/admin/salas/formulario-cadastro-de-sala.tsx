@@ -2,6 +2,7 @@
 
 import { useRouter } from 'next/navigation';
 import { useState, type FormEvent } from 'react';
+import { usarMensagemTemporizada } from '@/app/usar-mensagem-temporizada';
 
 type Mensagem = Readonly<{ tipo: 'erro' | 'sucesso'; texto: string }>;
 
@@ -24,6 +25,8 @@ export function FormularioCadastroDeSala() {
   const [capacidade, setCapacidade] = useState('');
   const [mensagem, setMensagem] = useState<Mensagem | null>(null);
   const [enviando, setEnviando] = useState(false);
+
+  usarMensagemTemporizada(mensagem, setMensagem);
 
   async function handleSubmit(evento: FormEvent<HTMLFormElement>): Promise<void> {
     evento.preventDefault();

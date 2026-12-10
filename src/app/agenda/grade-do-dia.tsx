@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 import { mapearReservaParaCelula } from '@/domain/agenda/celula-da-grade';
 import { calcularJanelaDoDia, type JanelaAgenda } from '@/domain/agenda/janela-agenda';
+import { usarMensagemTemporizada } from '@/app/usar-mensagem-temporizada';
 import { buscarReservas, reservarHorario, type ReservaResumo } from './agenda-api';
 import { Alerta, type MensagemAlerta } from './alerta';
 import { CelulaDeHora } from './celula-de-hora';
@@ -39,6 +40,8 @@ export function GradeDoDia({ salaId, dia }: GradeDoDiaProps) {
   const [mensagem, setMensagem] = useState<MensagemAlerta | null>(null);
   const [versao, setVersao] = useState(0);
 
+  usarMensagemTemporizada(mensagem, setMensagem);
+
   useEffect(() => {
     setEstado('carregando');
     buscarReservas(salaId, calcularJanelaDoDia(dia))
@@ -54,7 +57,7 @@ export function GradeDoDia({ salaId, dia }: GradeDoDiaProps) {
     const fim = new Date(inicio.getTime() + UMA_HORA_EM_MS);
     const resultado = await reservarHorario(salaId, inicio, fim);
     if (!resultado.ok) {
-      setMensagem({ tipo: 'erro', texto: resultado.error ?? 'Nao foi possivel reservar.' });
+      setMensagem({ tipo: 'erro', texto: resultado.error });
       return;
     }
     setMensagem({ tipo: 'sucesso', texto: 'Reserva confirmada.' });
